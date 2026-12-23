@@ -4,6 +4,7 @@ Talos는 AI 데이터센터의 작업 지시, 비상 훈련, 커미셔닝, 설�
 
 - 앱: https://rian-hq.github.io/talos-dc-demo/
 - 3D 작업조 훈련: https://rian-hq.github.io/talos-dc-demo/#show-drill
-- 영상: https://rian-hq.github.io/talos-dc-demo/talos-dc-demo.mp4
+- 운영 관리 영상: https://rian-hq.github.io/talos-dc-demo/talos-operations.mp4
+- 3D 작업조 훈련 영상: https://rian-hq.github.io/talos-dc-demo/talos-crew-drill.mp4
 
-화면에 나오는 현장, 인물, 수치는 모두 가상이에요. 3D: three.js (MIT). 공기측 열 모델: NVIDIA PhysicsNeMo.
+화면에 나오는 현장, 인물, 수치, 연동 상태는 모두 가상이에요. 3D: three.js (MIT). 공기측 열 모델: NVIDIA PhysicsNeMo.
