@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AIDC 리허설</title>
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rian-hq.github.io/talos-dc-demo/">
+<meta property="og:title" content="Talos · AI 데이터센터 리허설">
+<meta property="og:description" content="작업 지시, 예방정비, 비상 훈련, 커미셔닝을 전력·냉각 트윈에서 먼저 돌려 봅니다">
+<meta property="og:image" content="https://rian-hq.github.io/talos-dc-demo/assets/img/og.jpg">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="AI 데이터센터 Hall B의 운영 작업·커미셔닝·설계 판단을 전력·냉각 트윈에서 검증하는 콘솔">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/"}}</script>
+<link rel="stylesheet" href="css/rian.css?v=69217ff6" data-area="ops">
+<link rel="stylesheet" href="css/app.css?v=6ab9f70e" data-area="show">
+<link rel="stylesheet" href="css/premium.css?v=c5771e29" data-area="show">
+<link rel="stylesheet" href="css/show.css?v=920aadf5" data-area="show">
+<script>
+  // pick the area's stylesheets before the first paint (app.js keeps them in sync on every route change)
+  (function () {
+    var h = location.hash.slice(1), q = /[?&]tour=/.test(location.search);
+    var area = q || h === 'show' || h.indexOf('show-') === 0 || h === 'intro' || h === 'wrap' ? 'show' : 'ops';
+    document.querySelectorAll('link[data-area]').forEach(function (l) { l.disabled = l.dataset.area !== area; });
+  })();
+</script>
+
+</head>
+<body>
+<div id="app">
+  <aside class="side" aria-label="운영 화면">
+    <a class="lockup" href="#overview" aria-label="RIAN Talos, 현황으로">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 22 20H2Z" fill="#1d1d1f"/><path d="M12 11 15.5 17h-7Z" fill="#0071e3"/></svg>
+      <span class="rian">RIAN</span><span class="prod">Talos</span>
+    </a>
+    <div class="side-site"><b>샘플 AIDC 캠퍼스</b>Hall B · 가상 현장</div>
+    <nav class="side-nav" id="side-nav"></nav>
+    <div class="side-bottom">
+      <a class="side-item" id="show-link" href="#show" title="3D 홀, 시네마틱, 설계 비교, 자동 시연, 정리">3D 시연<span class="ext" aria-hidden="true">↗</span></a>
+      <a class="side-item" href="#show-drill" title="3D 홀에서 작업조와 무전으로 정전 대응 훈련">3D 작업조 훈련<span class="ext" aria-hidden="true">↗</span></a>
+      <div class="side-foot">가상 현장 · 시연 데이터<br>Talos 0.9.4</div>
+    </div>
+  </aside>
+  <div class="main">
+    <header class="toolbar">
+      <nav class="crumb" aria-label="위치"><span>샘플 AIDC 캠퍼스</span><span class="sep">›</span><span id="crumb-site">Hall B</span><span class="sep">›</span><b id="crumb-page">현황</b></nav>
+      <label class="tb-search"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.4 10.4 14 14"/></svg><input id="tb-q" type="search" placeholder="작업 지시 번호, 설비, 제목" aria-label="검색"><kbd>/</kbd></label>
+      <span class="tb-sync" title="CMMS 17:45 · EPMS·BMS·배터리 BMS 17:59 · 읽기 전용">동기화 17:59</span>
+      <span class="tb-user"><span class="av me" aria-hidden="true">도윤</span>김도윤 <span>B조 주간</span></span>
+    </header>
+    <header class="topbar" id="topbar">
+      <a class="brand" href="#show" aria-label="3D 홀로">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text"><b>Talos</b> AIDC 리허설 · 3D 시연</span>
+      </a>
+      <nav class="steps" id="steps" aria-label="3D 시연"></nav>
+      <button class="tb-tour" id="tb-tour" type="button">자동 시연 ▶</button>
+      <a class="tb-back" href="#overview">운영 화면으로 →</a>
+    </header>
+    <main id="scene" class="scene" tabindex="-1">
+      <noscript>이 시연은 JavaScript가 필요해요.</noscript>
+    </main>
+  </div>
+</div>
+
+<script type="module" src="js/app.js?v=5d4b6788"></script>
+</body>
+</html>
